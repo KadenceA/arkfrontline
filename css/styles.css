@@ -2494,3 +2494,41 @@ body > footer small {
   transition: transform .25s;
 }
 .team-linkedin:hover .arrow svg { transform: translateX(3px); }
+
+/* ===== Privacy / Terms: readable bullet lists + heading spacing ===== */
+
+/* visible bullet markers on .checks lists */
+.checks {
+  list-style: disc;
+  padding-left: 1.5em;
+  margin-top: 14px;
+  display: block;          /* was grid; grid hides bullets in some browsers */
+  border-top: 0;           /* remove the divider the .checks rule adds */
+  gap: 0;
+}
+.checks li {
+  position: static;        /* was relative, for the check icon */
+  padding-left: 0;         /* was 28px for the icon */
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: .98rem;
+  line-height: 1.6;
+}
+.checks li::before { content: none; }   /* kill the old check icon */
+.checks li:last-child { margin-bottom: 0; }
+
+/* spacing between a heading and the paragraph/list that follows */
+.wrap h2 + p,
+.wrap h2 + ul,
+.wrap h2 + ol { margin-top: 16px; }
+
+.wrap h3 + p,
+.wrap h3 + ul,
+.wrap h3 + ol { margin-top: 12px; }
+
+/* paragraph spacing inside the policy body */
+.wrap p + p { margin-top: 16px; }
+.wrap p + ul,
+.wrap p + ol { margin-top: 14px; }
+.wrap ul + p,
+.wrap ol + p { margin-top: 18px; }
